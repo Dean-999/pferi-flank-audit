@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using this metadata."
+title: "Pair-level evidence admission separates retrieval support from human reviewability in wildlife re-identification"
+type: software
+authors:
+  - family-names: Shen
+    given-names: Dean
+version: 1.0.0
+license: MIT
+abstract: >-
+  PF-ERI v2 evaluates pair-level reviewability as a distinct layer between
+  retrieval support and identity truth in wildlife re-identification. This
+  curated public release contains the reader-facing manuscript source,
+  publication displays, public-safe derived data, frozen aggregate results,
+  and a small public verifier. See LICENSE and CONTENT_LICENSE.md for the
+  separate code and content licensing terms.
+keywords:
+  - wildlife re-identification
+  - pair-level reviewability
+  - evidence admission
+  - human review
+  - selective prediction
+  - reproducible research

@@ -1,0 +1,29 @@
+# Operating-system and editor files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Local configuration and test/build output
+.env
+.env.*
+!.env.example
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.log

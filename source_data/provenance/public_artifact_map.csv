@@ -1,0 +1,11 @@
+public_path,artifact_role,frozen_reference,public_adaptation
+manuscript/PF-ERI-v2.md,manuscript,Frozen submission manuscript Markdown,Release-only figure links and availability notes
+figures/main,derived_figures,Frozen Figures 2-8 PNG and PDF,None
+figures/graphical_abstract,derived_figure,Frozen graphical abstract PNG and PDF,None
+tables/main,publication_tables,Frozen Tables 1-6,Reader-facing file organization internal-stage label normalization and line-ending standardization
+tables/supplementary,publication_tables,Frozen Supplementary Tables S1-S18,Reader-facing file organization internal-stage label normalization and line-ending standardization
+source_data/figures,derived_source_data,Frozen non-identifying figure source data,Internal-stage label normalization and line-ending standardization
+results/primary,aggregate_results,Frozen external result and approved anonymized loss material,Public-safe summary object added
+results/sensitivities,aggregate_results,Frozen post-hoc sensitivity output,Public-safe summary object added
+results/retrieval_information,aggregate_results,Frozen all-candidate retrieval-information output,Public-safe summary object added
+results/calibration,aggregate_results,Frozen calibration summaries and parameters,None

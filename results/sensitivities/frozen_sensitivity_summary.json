@@ -1,0 +1,23 @@
+{
+  "analysis_scope": "Post hoc descriptive sensitivities of the frozen external P3/P5 comparison. No models were refit and no calibration parameters were recomputed.",
+  "supported_pair_count": 252,
+  "comparisons": {
+    "endpoint_harmonized": {
+      "endpoint": "two-first-pass unanimous external endpoint",
+      "prediction_scale": "frozen apparent-calibrated probability",
+      "p3_weighted_brier": 0.306844708456,
+      "p5_weighted_brier": 0.505288900766,
+      "p3_minus_p5": -0.198444192310,
+      "dyadic_95_confidence_interval": [-0.221715346683, -0.175173037936]
+    },
+    "endpoint_harmonized_raw_scale": {
+      "endpoint": "two-first-pass unanimous external endpoint",
+      "prediction_scale": "frozen base-model raw probability",
+      "p3_weighted_brier": 0.411506923563,
+      "p5_weighted_brier": 0.448730885236,
+      "p3_minus_p5": -0.037223961673,
+      "dyadic_95_confidence_interval": [-0.044662723332, -0.029785200014]
+    }
+  },
+  "interpretation": "The negative P3-minus-P5 direction persisted under endpoint harmonization and on the raw prediction scale. These analyses do not replace the locked primary analysis."
+}

@@ -1,0 +1,51 @@
+panel,record_type,order,feature_family,feature_column,P3,P5,stage,pair_count,outcome_origin,detail,freeze_id,object,value,rail,step,fit_or_apply
+b_nested_feature_ledger,frozen_feature_column,1.0,descriptor percentiles + support,megadescriptor_within_role_percentile__z,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,2.0,descriptor percentiles + support,megadescriptor_within_role_percentile__missing,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,3.0,descriptor percentiles + support,dinov2_within_role_percentile__z,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,4.0,descriptor percentiles + support,dinov2_within_role_percentile__missing,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,5.0,descriptor percentiles + support,descriptor_support_category==both_reciprocal,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,6.0,descriptor percentiles + support,descriptor_support_category==__MISSING__,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,7.0,descriptor percentiles + support,descriptor_support_category==__UNKNOWN__,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,8.0,endpoint quality minima,endpoint_native_pixel_quality_percentile_min__z,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,9.0,endpoint quality minima,endpoint_native_pixel_quality_percentile_min__missing,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,10.0,endpoint quality minima,endpoint_sharpness_quality_percentile_min__z,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,11.0,endpoint quality minima,endpoint_sharpness_quality_percentile_min__missing,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,12.0,endpoint quality minima,endpoint_exposure_quality_percentile_min__z,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,13.0,endpoint quality minima,endpoint_exposure_quality_percentile_min__missing,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,14.0,quality failure / stress states,endpoint_quality_measurement_failure==__MISSING__,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,15.0,quality failure / stress states,endpoint_quality_measurement_failure==__UNKNOWN__,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,16.0,quality failure / stress states,endpoint_frozen_quality_stress==true,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,17.0,quality failure / stress states,endpoint_frozen_quality_stress==__MISSING__,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,18.0,quality failure / stress states,endpoint_frozen_quality_stress==__UNKNOWN__,1.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,19.0,local coverage + missingness,local_match_coverage_fraction__z,0.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,20.0,local coverage + missingness,local_match_coverage_fraction__missing,0.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,21.0,local failure states,local_match_measurement_failure==true,0.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,22.0,local failure states,local_match_measurement_failure==__MISSING__,0.0,1.0,,,,,,,,,,
+b_nested_feature_ledger,frozen_feature_column,23.0,local failure states,local_match_measurement_failure==__UNKNOWN__,0.0,1.0,,,,,,,,,,
+a_twice_frozen_timeline,timeline_stage,1.0,,,,,development fit,1600.0,human,fit P3/P5; lambda 100,,,,,,
+a_twice_frozen_timeline,timeline_stage,2.0,,,,,base-model freeze,,none,"preprocessing, columns, coefficients, lambda",,,,,,
+a_twice_frozen_timeline,timeline_stage,3.0,,,,,human calibration,448.0,human,fit intercept and slope only,,,,,,
+a_twice_frozen_timeline,timeline_stage,4.0,,,,,execution freeze,,none,base models plus calibration transforms,,,,,,
+a_twice_frozen_timeline,timeline_stage,5.0,,,,,outcome-free external scoring,889.0,sealed human outcomes,252 supported pairs; 504 predictions,,,,,,
+a_twice_frozen_timeline,timeline_stage,6.0,,,,,one-shot confirmation,889.0,human,unlock outcomes for Brier comparison,,,,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 1,feature definitions,locked,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 1,preprocessing values,locked,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 1,column order,P3 18; P5 23,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 1,coefficients,locked,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 1,ridge lambda,100.0,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 2,complete Freeze 1 bundle,retained,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 2,P3 calibration intercept / slope,-4.107915 / 5.572983,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 2,P5 calibration intercept / slope,-3.164490 / 4.385609,,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 2,probability clipping,"[1e-12, 1-1e-12]",,,
+c_freeze_ledger,frozen_object,,,,,,,,,,Freeze 2,action threshold,none created,,,
+d_preprocessing_rails,rail_step,1.0,,,,,,,,,,,,development OOF (5 folds),training-fold raw fields,fit
+d_preprocessing_rails,rail_step,2.0,,,,,,,,,,,,development OOF (5 folds),fit median / mean / SD,fit
+d_preprocessing_rails,rail_step,3.0,,,,,,,,,,,,development OOF (5 folds),fit one-hot levels,fit
+d_preprocessing_rails,rail_step,4.0,,,,,,,,,,,,development OOF (5 folds),transform held-out fold,fit
+d_preprocessing_rails,rail_step,5.0,,,,,,,,,,,,development OOF (5 folds),fixed-lambda ridge score,fit
+d_preprocessing_rails,rail_step,1.0,,,,,,,,,,,,external execution,new raw fields,apply only
+d_preprocessing_rails,rail_step,2.0,,,,,,,,,,,,external execution,apply frozen values,apply only
+d_preprocessing_rails,rail_step,3.0,,,,,,,,,,,,external execution,enforce 18 / 23 columns,apply only
+d_preprocessing_rails,rail_step,4.0,,,,,,,,,,,,external execution,apply fixed coefficients,apply only
+d_preprocessing_rails,rail_step,5.0,,,,,,,,,,,,external execution,apply frozen calibration,apply only
+a_twice_frozen_timeline,claim_boundary,,,,,,identity truth,,,"not collected or used in fitting, scoring or evaluation",,,,,,
