@@ -120,10 +120,6 @@ data. Camera-trap photographs, model weights, embeddings, pair scores and human 
 The lynx images come from [CzechLynx](https://doi.org/10.5281/zenodo.17592004), and MiewID weights from their
 original providers. Loading MiewID needs `pip install -e ".[matcher]"` and locally downloaded weights.
 
-## Status
-
-The manuscript is under peer review. The numbers above are taken from it.
-
 ## Citation and license
 
 Please cite with the metadata in [`CITATION.cff`](CITATION.cff).
