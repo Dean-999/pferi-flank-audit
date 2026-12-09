@@ -54,8 +54,8 @@ differ**.
 ## Try it in seconds, no data needed
 
 ```bash
-git clone https://github.com/Dean-999/pferi-reviewability.git
-cd pferi-reviewability
+git clone https://github.com/Dean-999/pferi-flank-audit.git
+cd pferi-flank-audit
 python -m pip install -e ".[test]"
 python examples/synthetic_audit.py
 ```
