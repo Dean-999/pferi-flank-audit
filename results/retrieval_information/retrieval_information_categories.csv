@@ -1,6 +1,0 @@
-retrieval_information_category,pair_count,review_ready_pair_count,unweighted_review_ready_fraction,hajek_weighted_review_ready_fraction
-neither_descriptor_top20,137,103,0.7518248175182481,0.7510613279026969
-megadescriptor_only_top20,265,202,0.7622641509433963,0.7623361041736099
-dinov2_only_top20,222,178,0.8018018018018018,0.8030379675480281
-both_descriptors_top20_best_rank_06_20,56,46,0.8214285714285714,0.8222421987604258
-both_descriptors_top20_best_rank_01_05,209,183,0.8755980861244019,0.8759847485443861

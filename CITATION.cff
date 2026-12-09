@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite it using this metadata."
-title: "Pair-level evidence admission separates retrieval support from human reviewability in wildlife re-identification"
+message: "If you use this software, please cite it using this metadata."
+title: "An identity-by-flank audit reveals that a wildlife re-identification model rewards a shared flank"
 type: software
 authors:
   - family-names: Shen
@@ -8,16 +8,13 @@ authors:
 version: 1.0.0
 license: MIT
 abstract: >-
-  PF-ERI v2 evaluates pair-level reviewability as a distinct layer between
-  retrieval support and identity truth in wildlife re-identification. This
-  curated public release contains the reader-facing manuscript source,
-  publication displays, public-safe derived data, frozen aggregate results,
-  and a small public verifier. See LICENSE and CONTENT_LICENSE.md for the
-  separate code and content licensing terms.
+  Code for the identity-by-flank audit, which crosses same and different
+  animals with same and opposite flanks to separate a flank bonus among
+  strangers from the identity signal that survives across flanks, and for
+  the training-free erasure of the side direction in matcher embeddings.
 keywords:
   - wildlife re-identification
-  - pair-level reviewability
-  - evidence admission
-  - human review
-  - selective prediction
-  - reproducible research
+  - camera traps
+  - shortcut learning
+  - Eurasian lynx
+  - MiewID

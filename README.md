@@ -1,140 +1,132 @@
-# Pair-level evidence admission separates retrieval support from human reviewability in wildlife re-identification
+<div align="center">
 
-This repository is the PF-ERI v2 reproducible public-release candidate. It
-contains the reader-facing manuscript source, publication displays, public-safe
-derived data, frozen aggregate results, and a small verifier for the headline
-numbers. It is a curated research release rather than a complete archive of
-the underlying study materials.
+# 🐆 Same flank, wrong animal
 
-## The scientific question
+### An identity-by-flank audit shows that a widely used wildlife re-identification model rewards a shared flank
 
-Wildlife re-identification has three distinct layers:
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Example runs in seconds](https://img.shields.io/badge/example-no%20data%20needed-brightgreen.svg)](examples/synthetic_audit.py)
 
-```
-retrieval support → pair reviewability / evidence admission → identity truth
-```
+</div>
 
-Retrieval support asks whether frozen descriptor systems preserve a candidate
-relation. Pair reviewability asks whether the two images expose enough
-comparable visual evidence for responsible human review. Identity truth asks
-whether the images depict the same individual. PF-ERI v2 models the middle
-layer; it does not assign identity truth.
+> **Two different lynx photographed on the same flank pass MiewID's match threshold 2.2× as often as two lynx
+> photographed on opposite flanks.** The model partly learns *which side of the animal it sees*, and that
+> bonus merges different animals in the comparisons people trust most: left flank with left flank.
 
-## Main result
+<p align="center">
+  <img src="figures/figure1.png" alt="The identity-by-flank audit: four pair types, three rank contrasts and the side direction in the embedding" width="100%">
+</p>
 
-The nested P5 model added local pair evidence to the descriptor-plus-quality
-control model P3. P5 passed the prespecified development screen by a small,
-consistent margin, but the frozen external evaluation reversed that ranking.
-The sign convention is `Brier(P3) − Brier(P5)`, so a positive value favours P5
-and a negative value favours P3.
+## Key findings
 
-| Comparison | P3 − P5 |
-| --- | ---: |
-| Development P3-P5 | **+0.005863** |
-| Frozen external P3-P5 | **-0.201870** |
-| Endpoint-harmonized sensitivity | **-0.198444** |
-| Raw-scale sensitivity | **-0.037224** |
+| | Result |
+| --- | --- |
+| 🎯 **Flank bonus** | Different lynx on the **same** flank passed the threshold at **0.44**; on **opposite** flanks at **0.20** (2.2×). |
+| 🔁 **Robust** | The ratio stayed at **1.9–2.3×** with sides from a human observer, from skeleton keypoints and between different camera traps. |
+| ⚖️ **Cancellation** | On lynx, the bonus cancelled the cross-flank identity signal: an animal's opposite flank scored like a stranger's same flank. A probit cancellation law predicted cross-flank matching to within **0.023** on all 18 test conditions. |
+| 🧭 **One direction** | **Four fifths** of the lynx bonus, and almost all of the leopard bonus, lay along **one linear direction** that encodes which side is shown. MegaDescriptor showed no detectable bonus on the same pairs. |
+| ✂️ **Training-free fix** | Projecting that direction out kept rank-based identity contrasts near their original values and, on **165 held-out lynx**, lowered overall false merges from **0.172 to 0.155** at similar recall. |
+| 🗂️ **Real cost** | In an automated catalogue, same-flank pairs were 11–12% of different-animal pairs but **54–61% of those merged**. |
 
-For the prespecified frozen external comparison, 252 of 889 candidate pairs
-met the dual-descriptor support gate. The weighted Brier losses were
-0.307245886211 for P3 and 0.509115667784 for P5, giving:
+<p align="center">
+  <img src="figures/figure2.png" alt="MiewID scores for the four identity-by-flank cells with pass rates at the frozen threshold" width="85%">
+</p>
 
-```
-P3 - P5 = -0.201869781573
-95% CI  = [-0.224671, -0.179068]
-```
+## The audit in one idea
 
-The interval is a frozen dyadic endpoint-clustered interval. The public
-release contains the anonymized loss records needed to recompute the point
-estimate, but not the linked identifiers needed to recreate that interval.
+Every pair of photographs falls into one of four cells:
 
-The external queue also separated retrieval support from the human endpoint:
-494 of the 637 descriptor-unsupported pairs were still classified as
-`review_ready`. Thus, retrieval support and pair reviewability selected
-different subsets of the same queue. The external comparison is a frozen
-transport evaluation of the recorded reviewability endpoint; it is not a
-claim of identity accuracy or universal deployment performance.
+|                    | **Same flank** | **Opposite flank** |
+| ------------------ | :------------: | :----------------: |
+| **Same animal**    | SS             | SO                 |
+| **Different animal** | DS           | DO                 |
 
-## Descriptive retrieval analysis
+The audit compares cells with rank probabilities (0.5 = chance):
 
-The all-889 analysis retained the frozen candidate queue and treated directed
-ranks outside the observed top-20 window as censored at rank 21. It was a
-post hoc, descriptive analysis of retrieval information and the recorded
-human endpoint, not a refitted model or a replacement for the primary
-comparison.
+- **Flank bonus**, `P(DS > DO)`: do strangers score higher just because they show the same side?
+- **Cross-flank identity**, `P(SO > DO)`: does identity survive when the flank changes?
+- **Cross-flank matching**, `P(SO > DS)`: can the model pick an animal's other flank over a stranger's same flank?
 
-**All-889 joint rank AUROC: 0.5692.** The exact frozen value is
-0.569151844631 for the inclusion-probability-weighted arithmetic-mean joint
-rank signal. The result provides
-limited descriptive information about reviewability and does not establish a
-calibrated identity decision rule.
+It needs only scored pairs, side labels and identities, so it works for **any matcher and any species whose flanks
+differ**.
 
-## What is included
+## Try it in seconds, no data needed
 
-- Frozen Markdown manuscript source in `manuscript/PF-ERI-v2.md` (no rendered
-  manuscript PDF).
-- PNG and PDF versions of Figures 2–8 and the graphical abstract in
-  `figures/`.
-- Six main tables and 18 supplementary tables in Markdown and CSV form under
-  `tables/`.
-- Public-safe figure source data and provenance notes in `source_data/`.
-- Frozen primary, sensitivity, retrieval-information, and calibration summaries
-  in `results/`.
-- `results/primary/anonymized_external_pair_losses.csv`, containing the
-  anonymized loss records used by the public verifier.
-- `scripts/verify_public_results.py` and its standard-library test in `tests/`.
-- `CHECKSUMS.sha256`, which binds the public files included in this release.
-
-Figure 1 and Supplementary Figure S1 are not part of public release v1. Their
-photo-containing panels and associated photo-selection/rights manifests are
-withheld pending a public-safe attribution package. The frozen manuscript and
-reviewer package retain those scientific materials, so their omission here is
-a rights and provenance boundary, not a change to the manuscript's scientific
-scope.
-
-## Repository map
-
-```
-manuscript/PF-ERI-v2.md                    reader-facing manuscript source
-figures/main/                              Figures 2–8 (PNG and PDF)
-figures/graphical_abstract/                graphical abstract (PNG and PDF)
-tables/main/                               six main tables (Markdown and CSV)
-tables/supplementary/                      18 supplementary tables (Markdown and CSV)
-source_data/figures/                       public-safe figure source data
-source_data/provenance/                    public release provenance notes
-results/primary/                           frozen primary estimate and loss table
-results/sensitivities/                     endpoint/scale sensitivity summaries
-results/retrieval_information/             post hoc all-889 aggregates
-results/calibration/                       public-safe calibration summaries
-scripts/verify_public_results.py           checksum and result verifier
-tests/test_public_results.py               public verification tests
+```bash
+git clone https://github.com/Dean-999/pferi-reviewability.git
+cd pferi-reviewability
+python -m pip install -e ".[test]"
+python examples/synthetic_audit.py
 ```
 
-## Reproducibility boundary
+The example builds synthetic embeddings with a hidden "which side is shown" component, runs the audit, erases
+that direction and runs the audit again:
 
-The public verifier recomputes the weighted P3 and P5 Brier losses and their
-difference from the 252 anonymized rows, checks the public checksum manifest,
-and verifies the frozen sensitivity and all-889 aggregate values. It cannot
-recreate the dyadic confidence interval, original model training, calibration
-fit, candidate generation, human endpoint construction, raw image linkage, or
-the complete publication-figure build. These boundaries are documented in
-[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) and
-[`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md).
+```text
+240 synthetic images of 40 animals; 0.5 means chance.
 
-## Licensing
+Rank contrast                                    raw matcher           side erased
+Flank bonus, P(DS > DO)                    0.71 [0.68, 0.74]     0.48 [0.47, 0.48]
+Cross-flank identity, P(SO > DO)           0.68 [0.65, 0.73]     0.69 [0.65, 0.74]
+Cross-flank matching, P(SO > DS)           0.47 [0.42, 0.54]     0.71 [0.67, 0.75]
+Within-flank recognition, P(SS > DS)       0.92 [0.90, 0.94]     0.93 [0.91, 0.94]
+```
 
-Original code is released under the MIT License in [`LICENSE`](LICENSE).
-Original manuscript text, tables, public derived data, and wholly original
-figures are released under CC BY 4.0 as described in
-[`CONTENT_LICENSE.md`](CONTENT_LICENSE.md). Third-party photographs, source
-records, trademarks, and other third-party material remain under their own
-terms and are not relicensed by this repository.
+Brackets are 95% identity-bootstrap intervals. Run it with `--side-strength 0` to see a matcher without a flank
+bonus. The numbers above come from synthetic data and illustrate the method; they are not study results.
 
-## Citation
+## Use the audit on your own matcher
 
-Citation metadata are provided in [`CITATION.cff`](CITATION.cff). The release
-identity and frozen source references are recorded in
-[`RELEASE_IDENTITY.md`](RELEASE_IDENTITY.md).
+```python
+from pferi.flank_shortcut import decomposition, side_direction, side_means, project
+from pferi.p1_check import SAME_FLANK, OPPOSITE_FLANK
 
-This directory is a local/private public-release candidate. Its presence does
-not imply that a public hosting repository or release has been created.
+# pairs: [{"identity_a": "A", "identity_b": "B", "pair_class": "SAME_IDENTITY" | "DIFFERENT_IDENTITY",
+#          "score": 0.31}, ...]
+# categories: SAME_FLANK or OPPOSITE_FLANK for each pair
+report = decomposition(pairs, categories, threshold=0.22)
+print(report["rank"]["flank_among_strangers"])   # the flank bonus with its 95% interval
+
+# Training-free correction: erase the side direction from image embeddings
+direction = side_direction(side_means(embeddings, sides, identities))   # sides: "LEFT" / "RIGHT"
+corrected = project(embeddings, direction)
+```
+
+<p align="center">
+  <img src="figures/figure4.png" alt="Flank bonus, recognition and cross-flank matching as the side direction is erased with increasing strength" width="85%">
+</p>
+
+## Repository layout
+
+```text
+src/pferi/flank_shortcut.py        the identity-by-flank decomposition, side direction, erasure,
+                                   cancellation law, catalogue replay and retrieval analyses
+src/pferi/p1_check.py              weighted AUC and the two-way identity bootstrap
+src/pferi/side_estimator.py        side and visibility estimator used to label flanks
+src/pferi/leopard_replication.py   second-species (leopard) pair construction
+src/pferi/matcher.py               pinned MiewID / DINOv2 loading and features (needs the [matcher] extra)
+src/pferi/pair_scoring.py, data/,  pair plans, scoring and source-table helpers
+  mask_qa/, io.py
+examples/synthetic_audit.py        runnable end-to-end example on synthetic embeddings
+tests/                             unit tests for the audit and the example
+figures/                           figures from the manuscript
+```
+
+## What is not included
+
+This is a slim showcase repository. It contains the analysis code and a self-contained example, not the study
+data. Camera-trap photographs, model weights, embeddings, pair scores and human labels are not redistributed here.
+The lynx images come from [CzechLynx](https://doi.org/10.5281/zenodo.17592004), and MiewID weights from their
+original providers. Loading MiewID needs `pip install -e ".[matcher]"` and locally downloaded weights.
+
+## Status
+
+The manuscript is under peer review. The numbers above are taken from it.
+
+## Citation and license
+
+Please cite with the metadata in [`CITATION.cff`](CITATION.cff).
+
+Code is released under the [MIT License](LICENSE). The photographs in Figure 1 are from CzechLynx
+(Picek et al. 2025, CC BY 4.0) and remain under their original license.
